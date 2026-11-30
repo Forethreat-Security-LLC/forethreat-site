@@ -30,7 +30,8 @@ var FT_CONFIG = {
   // While null, no analytics script loads.
   CF_ANALYTICS_TOKEN: null,
 
-  CONTACT_EMAIL: 'belizaire@forethreatsec.com'
+  CONTACT_EMAIL: 'belizaire@forethreatsec.com', // mailto target
+  DISPLAY_EMAIL: 'info@forethreatsec.com'      // address shown to visitors
 };
 
 (function () {
@@ -185,7 +186,7 @@ var FT_CONFIG = {
     track('Lead Submitted', { page: location.pathname, services: data.services || '', qualified: qualified ? 'yes' : 'no' });
 
     if (!FT_CONFIG.FORM_PROVIDER || !FT_CONFIG.FORM_ENDPOINT) {
-      setStatus('Opening your email app with your details filled in. If nothing opens, email ' + FT_CONFIG.CONTACT_EMAIL + ' directly.', 'ok');
+      setStatus('Opening your email app with your details filled in. If nothing opens, email ' + FT_CONFIG.DISPLAY_EMAIL + ' directly.', 'ok');
       mailtoFallback(data);
       return;
     }
@@ -240,7 +241,7 @@ var FT_CONFIG = {
         return;
       }
       resetCaptcha();
-      setStatus('Something went wrong sending the form. Please email ' + FT_CONFIG.CONTACT_EMAIL + ' — nothing you entered was lost; we will open your email app now.', 'err');
+      setStatus('Something went wrong sending the form. Please email ' + FT_CONFIG.DISPLAY_EMAIL + ' — nothing you entered was lost; we will open your email app now.', 'err');
       mailtoFallback(data);
     }).finally(function () {
       submitBtn.disabled = false;
